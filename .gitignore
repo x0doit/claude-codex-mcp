@@ -1,0 +1,8 @@
+node_modules/
+bridge.log
+bridge.log.old
+src/previews/
+previews/
+*.tmp
+.DS_Store
+Thumbs.db

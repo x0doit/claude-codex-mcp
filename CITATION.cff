@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use or mention this project, please credit the author."
+title: "claude-codex-mcp: MCP bridge between Claude and the OpenAI Codex desktop app"
+authors:
+  - family-names: "Chepela"
+    given-names: "Daniel"
+    alias: "x0doit"
+    website: "https://x0do.it"
+repository-code: "https://github.com/x0doit/claude-codex-mcp"
+license: Apache-2.0
+version: 1.1.0
+date-released: 2026-12-18
+keywords: [mcp, claude, codex, openai, image-generation, model-context-protocol]
