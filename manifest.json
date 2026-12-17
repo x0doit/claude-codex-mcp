@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.3",
+  "name": "claude-codex-mcp",
+  "display_name": "Claude × Codex",
+  "version": "1.1.0",
+  "description": "Bridge from Claude to the OpenAI Codex desktop app: image generation and edits, GIF animations, second opinions — through your ChatGPT account.",
+  "long_description": "claude-codex-mcp connects Claude (Claude Desktop, Claude Code, any MCP client) to the OpenAI Codex desktop app on Windows. Claude can ask Codex to generate or edit raster images (with verified transparency, alpha clean-up, trimming and a checkerboard preview), make GIF/APNG animations, review code or plans as a second opinion, or do delegated tasks in its sandbox. Every chat is visible in the Codex app. No OpenAI API key needed. Author: Daniel Chepela (x0doit). Original repository: https://github.com/x0doit/claude-codex-mcp",
+  "author": {
+    "name": "Daniel Chepela (x0doit)",
+    "url": "https://x0do.it"
+  },
+  "repository": { "type": "git", "url": "https://github.com/x0doit/claude-codex-mcp" },
+  "homepage": "https://github.com/x0doit/claude-codex-mcp",
+  "documentation": "https://github.com/x0doit/claude-codex-mcp#readme",
+  "support": "https://github.com/x0doit/claude-codex-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "src/server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/src/server.js"],
+      "env": { "CODEX_BRIDGE_CWD": "${user_config.project_dir}" }
+    }
+  },
+  "tools": [
+    { "name": "image", "description": "Generate or edit a raster image through Codex; verifies transparency, cleans alpha, trims, returns a preview." },
+    { "name": "send", "description": "Send a message to Codex: second opinions, delegated tasks, animations." },
+    { "name": "wait", "description": "Keep waiting for an answer that is still running." },
+    { "name": "read", "description": "Read the last turns of a Codex chat." },
+    { "name": "chats", "description": "List recent Codex chats." },
+    { "name": "archive", "description": "Archive throwaway Codex chats." },
+    { "name": "stop", "description": "Interrupt a running Codex answer." }
+  ],
+  "user_config": {
+    "project_dir": {
+      "type": "directory",
+      "title": "Codex project folder",
+      "description": "Folder where new Codex chats are created (Codex can write here).",
+      "required": false,
+      "default": "${HOME}/claude-codex"
+    }
+  },
+  "keywords": ["claude", "codex", "openai", "image-generation", "gif", "second-opinion", "mcp"],
+  "license": "Apache-2.0",
+  "compatibility": { "platforms": ["win32"], "runtimes": { "node": ">=18.0.0" } }
+}

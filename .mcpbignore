@@ -1,0 +1,8 @@
+assets/
+.github/
+README.ru.md
+CHANGELOG.md
+CITATION.cff
+server.json
+*.mcpb
+bridge.log
