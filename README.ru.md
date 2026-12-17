@@ -13,6 +13,7 @@ MCP-сервер, который связывает **Claude** (Claude Code, Cla
 [![MCP](https://img.shields.io/badge/MCP-server-D97757?style=for-the-badge)](https://modelcontextprotocol.io)
 [![Node](https://img.shields.io/badge/Node.js-%E2%89%A518-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![Zero deps](https://img.shields.io/badge/зависимостей-0-success?style=for-the-badge)](package.json)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.x0doit%2Fclaude--codex--mcp-D97757?style=for-the-badge)](https://registry.modelcontextprotocol.io/v0/servers?search=claude-codex-mcp)
 
 [![English](https://img.shields.io/badge/docs-English-blue)](README.md)
 [![Русский](https://img.shields.io/badge/docs-Русский-darkblue)](README.ru.md)
@@ -100,6 +101,12 @@ git clone https://github.com/x0doit/claude-codex-mcp.git
 ### 2. Подключите к Claude
 
 <details open>
+<summary><b>Claude Desktop — установка в один клик</b></summary>
+
+Скачайте **[claude-codex-mcp-1.1.0.mcpb](https://github.com/x0doit/claude-codex-mcp/releases/latest/download/claude-codex-mcp-1.1.0.mcpb)** и откройте файл двойным щелчком — Claude Desktop установит расширение сам (Settings → Extensions).
+</details>
+
+<details>
 <summary><b>Claude Code</b></summary>
 
 ```powershell
