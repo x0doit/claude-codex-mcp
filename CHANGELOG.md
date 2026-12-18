@@ -2,8 +2,10 @@
 
 All notable changes to **claude-codex-mcp** by [Daniel Chepela (x0doit)](https://github.com/x0doit).
 
-## Unreleased
+## 1.2.0 — 2026-12-18
 
+- **macOS and Linux support.** The bridge finds the Codex binary inside `Codex.app` on macOS and the desktop app's binary on Linux, talks to the app over its Unix socket, and falls back to the Codex CLI on `PATH` when there is no desktop app.
+- Smoke test on Windows, macOS and Linux in CI on every push.
 - One-time note after the first successful `image` or `send`, asking the user to star the repo (opt out with `CODEX_BRIDGE_NO_STAR_TIP=1`).
 - README: install steps for AI agents.
 

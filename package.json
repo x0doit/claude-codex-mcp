@@ -1,6 +1,6 @@
 {
   "name": "claude-codex-mcp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "MCP server that connects Claude (Claude Code, Claude Desktop) to the OpenAI Codex desktop app: image generation, GIF/APNG animations, second opinions and delegated tasks — from your own ChatGPT account.",
   "main": "src/server.js",
   "bin": {
@@ -9,7 +9,7 @@
   },
   "files": ["src/*.js", "README.md", "README.ru.md", "LICENSE", "NOTICE"],
   "engines": { "node": ">=18" },
-  "os": ["win32"],
+  "os": ["win32", "darwin", "linux"],
   "scripts": {
     "start": "node src/server.js",
     "check": "node --check src/server.js && node --check src/bridge.js && node --check src/cli.js && node --check src/codex-client.js && node --check src/app-ipc.js && node --check src/png.js"

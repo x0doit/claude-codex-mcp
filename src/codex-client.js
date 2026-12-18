@@ -113,13 +113,31 @@ function locateOnLinux() {
 }
 
 function whichCodex() {
-  const names = process.platform === 'win32' ? ['codex.exe'] : ['codex'];
   for (const dir of String(process.env.PATH || '').split(path.delimiter)) {
     if (!dir) continue;
-    for (const n of names) {
-      const p = path.join(dir, n);
-      if (isFile(p)) return p;
+    if (process.platform !== 'win32') {
+      if (isFile(path.join(dir, 'codex'))) return path.join(dir, 'codex');
+      continue;
     }
+    if (isFile(path.join(dir, 'codex.exe'))) return path.join(dir, 'codex.exe');
+    // npm on Windows puts a codex.cmd shim on PATH; the real codex.exe sits inside the package.
+    if (isFile(path.join(dir, 'codex.cmd'))) {
+      const exe = findFile(path.join(dir, 'node_modules', '@openai'), 'codex.exe', 7);
+      if (exe) return exe;
+    }
+  }
+  return null;
+}
+
+function findFile(root, name, depth) {
+  let entries;
+  try { entries = fs.readdirSync(root, { withFileTypes: true }); } catch { return null; }
+  for (const e of entries) if (e.isFile() && e.name.toLowerCase() === name) return path.join(root, e.name);
+  if (depth <= 0) return null;
+  for (const e of entries) {
+    if (!e.isDirectory()) continue;
+    const hit = findFile(path.join(root, e.name), name, depth - 1);
+    if (hit) return hit;
   }
   return null;
 }
@@ -160,6 +178,8 @@ class CodexAppServer extends EventEmitter {
 
   async start() {
     this.binary = findCodexBinary();
+    // A fresh install has no ~/.codex yet, and codex refuses to start when CODEX_HOME does not exist.
+    try { fs.mkdirSync(CODEX_HOME, { recursive: true }); } catch { /* codex reports it */ }
     const args = [];
     // Codex's own MCP servers (Blender, Unity, Playwright...) stay off here:
     // each chat would start a second copy of them next to the ones already in use.
