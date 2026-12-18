@@ -10,7 +10,7 @@
     {
       "registryType": "mcpb",
       "identifier": "https://github.com/x0doit/claude-codex-mcp/releases/download/v1.2.0/claude-codex-mcp-1.2.0.mcpb",
-      "fileSha256": "c5c23122e325bf91e90f53356cd4a0421622b996b3cab1d1f297acbcbce272ae",
+      "fileSha256": "ad75cf4c2ed39d12c1266b79fd7a1692b0e962c1bb7e280c125ee59b7ed5b7b3",
       "transport": { "type": "stdio" }
     }
   ]
