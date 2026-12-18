@@ -2,7 +2,8 @@
 /*
  * claude-codex-mcp — by Daniel Chepela (x0doit). Apache-2.0, see NOTICE. Original: https://github.com/x0doit/claude-codex-mcp
  *
- * Link to the running Codex desktop app over its local pipe (\\.\pipe\codex-ipc).
+ * Link to the running Codex desktop app over its local pipe (\\.\pipe\codex-ipc on Windows,
+ * a Unix socket on macOS and Linux).
  *
  * This is the channel the app's own windows use to stay in sync. It is not a public
  * API, so everything here is best effort: when the app is closed or a new version
@@ -15,8 +16,34 @@
  */
 const net = require('node:net');
 const crypto = require('node:crypto');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 
-const PIPE = '\\\\.\\pipe\\codex-ipc';
+/**
+ * Where the app listens. Windows: a named pipe. macOS and Linux: a Unix socket in CODEX_HOME/ipc,
+ * or, when that path is too long for a socket, a link to that folder under /tmp/codex-ipc-<uid>
+ * named by the sha256 of its real path (same rule as the app).
+ */
+function ipcPaths() {
+  if (process.platform === 'win32') return ['\\\\.\\pipe\\codex-ipc'];
+  const home = process.env.CODEX_HOME || path.join(os.homedir(), '.codex');
+  const dir = path.join(home, 'ipc');
+  const out = [path.join(dir, 'ipc.sock')];
+  const uid = typeof process.getuid === 'function' ? process.getuid() : null;
+  try {
+    const real = fs.realpathSync(dir);
+    out.push(path.join('/tmp', `codex-ipc-${uid}`, crypto.createHash('sha256').update(real).digest('hex'), 'ipc.sock'));
+  } catch { /* no ipc folder: the app has not run */ }
+  out.push(path.join(os.tmpdir(), 'codex-ipc', uid !== null ? `ipc-${uid}.sock` : 'ipc.sock'));
+  return out;
+}
+
+function ipcPath() {
+  const all = ipcPaths();
+  if (process.platform === 'win32') return all[0];
+  return all.find(p => { try { return fs.statSync(p).isSocket(); } catch { return false; } }) || all[0];
+}
 const MAX_FRAME = 0x10000000;
 
 // Message versions the app checks before it handles a request (app build 26.1111).
@@ -54,7 +81,7 @@ class CodexAppIpc {
     return new Promise(resolve => {
       let settled = false;
       const finish = ok => { if (!settled) { settled = true; clearTimeout(timer); resolve(ok); } };
-      const socket = net.connect(PIPE);
+      const socket = net.connect(ipcPath());
       const timer = setTimeout(() => { socket.destroy(); finish(false); }, timeoutMs);
       socket.on('error', err => { this.log('app ipc: ' + err.message); finish(false); });
       socket.on('close', () => {
@@ -209,9 +236,21 @@ class CodexAppTools {
 
   static pipePath() {
     try {
-      const fs = require('node:fs');
-      const name = fs.readdirSync('\\\\.\\pipe\\').find(n => n.startsWith('codex-app-tools-'));
-      return name ? '\\\\.\\pipe\\' + name : null;
+      if (process.platform === 'win32') {
+        const names = fs.readdirSync('\\\\.\\pipe\\').filter(n => n.startsWith('codex-app-tools-') && !n.endsWith('.mcp'));
+        return names.length ? '\\\\.\\pipe\\' + names[0] : null;
+      }
+      // macOS / Linux: /tmp/codex-app-tools-<uid>/<uuid>.sock, the newest one is the running app.
+      const uid = typeof process.getuid === 'function' ? process.getuid() : '';
+      const dir = path.join('/tmp', `codex-app-tools-${uid}`);
+      let best = null;
+      for (const n of fs.readdirSync(dir)) {
+        if (!n.endsWith('.sock')) continue;
+        const p = path.join(dir, n);
+        const st = fs.statSync(p);
+        if (st.isSocket() && (!best || st.mtimeMs > best.m)) best = { p, m: st.mtimeMs };
+      }
+      return best ? best.p : null;
     } catch {
       return null;
     }

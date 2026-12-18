@@ -10,7 +10,7 @@
  * Settings (environment):
  *   CODEX_BRIDGE_CWD       Codex project folder new chats go to (default ~/claude-codex, created if missing)
  *   CODEX_BRIDGE_KEEP_MCP  comma-separated Codex MCP servers to leave enabled in bridge chats (default none)
- *   CODEX_BRIDGE_BIN       full path to codex.exe, when it cannot be found next to the desktop app
+ *   CODEX_BRIDGE_BIN       full path to the codex binary, when it cannot be found next to the desktop app
  *
  * Transport: MCP over stdio, one JSON-RPC message per line. No dependencies.
  */
@@ -79,7 +79,7 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        message: { type: 'string', description: 'The message for Codex, in the user\'s language. Give paths as absolute Windows paths.' },
+        message: { type: 'string', description: 'The message for Codex, in the user\'s language. Give paths as absolute paths.' },
         thread_id: { type: 'string', description: 'Chat to continue: the thread_id from an earlier result or from `chats`. Omit to start a new chat.' },
         title: { type: 'string', description: 'Title of a new chat, shown in the Codex sidebar after «Claude · ». Default: first line of the message.' },
         images: { type: 'array', items: { type: 'string' }, description: 'Local image files to attach so Codex can see them (screenshots, renders, references).' },

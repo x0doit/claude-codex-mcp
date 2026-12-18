@@ -143,6 +143,11 @@ function trim(text, max) {
 
 /** Same folder regardless of the \\?\ prefix, slashes, case and a trailing separator. */
 function samePath(a, b) {
+  if (process.platform !== 'win32') {
+    // macOS volumes are case-insensitive by default, Linux ones are not.
+    const norm = p => { const s = String(p || '').replace(/\/+$/, ''); return process.platform === 'darwin' ? s.toLowerCase() : s; };
+    return norm(a) === norm(b);
+  }
   const norm = p => String(p || '').replace(/^\\\\\?\\/, '').replace(/\//g, '\\').replace(/\\+$/, '').toLowerCase();
   return norm(a) === norm(b);
 }
@@ -173,7 +178,7 @@ function finalPathFrom(turn) {
   const text = (finals.length ? finals : turn.messages.slice(-1)).map(m => m.text).join('\n');
   const at = text.toUpperCase().lastIndexOf('FINAL:');
   if (at === -1) return null;
-  const found = text.slice(at).match(/[A-Za-z]:[\\/][^\n`"'<>()[\]|*?]+?\.(?:png|jpe?g|webp)/gi);
+  const found = text.slice(at).match(/(?:[A-Za-z]:[\\/]|(?<![\w.~])\/)[^\n`"'<>()[\]|*?]+?\.(?:png|jpe?g|webp)/gi);
   return found ? path.normalize(found[found.length - 1]) : null;
 }
 

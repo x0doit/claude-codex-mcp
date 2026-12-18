@@ -7,3 +7,4 @@ server.json
 *.mcpb
 bridge.log
 .mcp.json
+test/

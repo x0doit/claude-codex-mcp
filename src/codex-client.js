@@ -4,8 +4,8 @@
  *
  * Client for `codex app-server`: JSON-RPC over stdio, one JSON object per line.
  *
- * It starts the same codex.exe the Codex desktop app runs, so both work on the
- * same store in ~/.codex and the chats made here show up in the app.
+ * It starts the same codex binary the Codex desktop app runs (Windows, macOS, Linux), so both work
+ * on the same store in ~/.codex and the chats made here show up in the app.
  */
 const { spawn, execFileSync } = require('node:child_process');
 const fs = require('node:fs');
@@ -31,6 +31,22 @@ function findCodexBinary() {
 }
 
 function locateCodexBinary() {
+  const found = process.platform === 'win32' ? locateOnWindows()
+    : process.platform === 'darwin' ? locateOnMac()
+      : locateOnLinux();
+  if (found) return found;
+  // No desktop app: a Codex CLI on PATH (npm i -g @openai/codex) works too, the chats just are not in an app.
+  const onPath = whichCodex();
+  if (onPath) return onPath;
+  throw new Error('Codex was not found. Install the Codex desktop app (or the Codex CLI: npm i -g @openai/codex), '
+    + 'or set CODEX_BRIDGE_BIN to the full path of the codex binary.');
+}
+
+function isFile(p) {
+  try { return fs.statSync(p).isFile(); } catch { return false; }
+}
+
+function locateOnWindows() {
   try {
     const out = execFileSync('powershell.exe', [
       '-NoProfile', '-NonInteractive', '-Command',
@@ -52,9 +68,60 @@ function locateCodexBinary() {
       } catch { /* no codex.exe in this folder */ }
     }
   } catch { /* the desktop app is not installed */ }
-  if (best) return best.exe;
+  return best ? best.exe : null;
+}
 
-  throw new Error('codex.exe of the Codex desktop app was not found (looked in ' + root + '). Set CODEX_BRIDGE_BIN to its full path.');
+/** The codex binary of a running desktop app: the process started with `app-server` from inside the app. */
+function runningAppServer(insideApp) {
+  try {
+    const out = execFileSync('ps', ['-axww', '-o', 'args='], { encoding: 'utf8', timeout: 10000 });
+    for (const line of out.split('\n')) {
+      const m = line.match(/^(\/\S.*?\/codex)\s(?:.*\s)?app-server(?:\s|$)/);
+      if (m && insideApp(m[1]) && isFile(m[1])) return m[1];
+    }
+  } catch { /* no ps or nothing running */ }
+  return null;
+}
+
+function locateOnMac() {
+  const inApp = p => /\.app\//.test(p);
+  const running = runningAppServer(inApp);
+  if (running) return running;
+  for (const apps of ['/Applications', path.join(os.homedir(), 'Applications')]) {
+    for (const name of ['Codex.app', 'ChatGPT.app']) {
+      const res = path.join(apps, name, 'Contents', 'Resources');
+      for (const p of [path.join(res, 'codex-cli', 'CodexCLI.app', 'Contents', 'MacOS', 'codex'), path.join(res, 'codex')]) {
+        if (isFile(p)) return p;
+      }
+    }
+  }
+  return null;
+}
+
+function locateOnLinux() {
+  const inApp = p => /\/resources\/(?:codex-cli\/)?codex$/.test(p) || /codex-desktop|\/Codex\//i.test(p);
+  const running = runningAppServer(inApp);
+  if (running) return running;
+  const roots = ['/opt/Codex', '/opt/codex', '/opt/OpenAI/Codex', '/usr/lib/codex', '/usr/lib/codex-desktop',
+    path.join(os.homedir(), '.local', 'share', 'codex-desktop')];
+  for (const root of roots) {
+    for (const p of [path.join(root, 'resources', 'codex'), path.join(root, 'resources', 'codex-cli', 'codex')]) {
+      if (isFile(p)) return p;
+    }
+  }
+  return null;
+}
+
+function whichCodex() {
+  const names = process.platform === 'win32' ? ['codex.exe'] : ['codex'];
+  for (const dir of String(process.env.PATH || '').split(path.delimiter)) {
+    if (!dir) continue;
+    for (const n of names) {
+      const p = path.join(dir, n);
+      if (isFile(p)) return p;
+    }
+  }
+  return null;
 }
 
 /** Names of the MCP servers the user has set up for Codex in config.toml. */
