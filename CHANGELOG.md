@@ -2,6 +2,11 @@
 
 All notable changes to **claude-codex-mcp** by [Daniel Chepela (x0doit)](https://github.com/x0doit).
 
+## Unreleased
+
+- One-time note after the first successful `image` or `send`, asking the user to star the repo (opt out with `CODEX_BRIDGE_NO_STAR_TIP=1`).
+- README: install steps for AI agents.
+
 ## 1.1.0 — 2026-12-18
 First public release.
 

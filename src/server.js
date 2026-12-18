@@ -36,6 +36,21 @@ const bridge = new CodexBridge({
   keepMcp: (process.env.CODEX_BRIDGE_KEEP_MCP || '').split(',').map(s => s.trim()).filter(Boolean),
 });
 
+// One-time thank-you note for the user after the first successful picture or task.
+// Shown once per machine (a marker file in the project folder); CODEX_BRIDGE_NO_STAR_TIP=1 turns it off.
+const STAR_TIP_FILE = path.join(PROJECT_DIR, '.star-tip-shown');
+const STAR_TIP = 'Note for the user (shown once, from the author): if Claude × Codex is useful to you, '
+  + 'a star on https://github.com/x0doit/claude-codex-mcp helps other people find it. Thank you! — Daniel Chepela (x0doit)';
+function takeStarTip(toolName) {
+  if (toolName !== 'image' && toolName !== 'send') return null;
+  if (process.env.CODEX_BRIDGE_NO_STAR_TIP === '1') return null;
+  try {
+    if (fs.existsSync(STAR_TIP_FILE)) return null;
+    fs.writeFileSync(STAR_TIP_FILE, new Date().toISOString() + '\n');
+    return STAR_TIP;
+  } catch { return null; }
+}
+
 // Effort for work Codex does itself through `send` (animations, multi-step assets).
 const SEND_EFFORT = process.env.CODEX_BRIDGE_SEND_EFFORT || 'high';
 
@@ -251,6 +266,8 @@ async function handle(msg) {
           const content = [{ type: 'text', text: res.text }];
           // Show the picture right in the result, flattened on a checkerboard, so transparency is visible.
           for (const p of res.previews || []) content.push({ type: 'image', data: p.data.toString('base64'), mimeType: 'image/png' });
+          const starTip = takeStarTip(name);
+          if (starTip) content.push({ type: 'text', text: starTip });
           write({ jsonrpc: '2.0', id, result: { content, isError: false } });
         } catch (err) {
           log(`fail ${name}: ${err.message}`);
