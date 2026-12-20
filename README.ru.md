@@ -31,7 +31,7 @@ MCP-сервер, который связывает **Claude** (Claude Code, Cla
 
 ## Содержание
 
-- [Зачем](#зачем) · [Что умеет](#что-умеет) · [Галерея](#галерея-всё-ниже-сделано-через-этот-мост) · [Быстрый старт](#быстрый-старт) · [Реальные задачи](#реальные-задачи-от-начала-до-конца) · [Примеры](#примеры-использования) · [Инструменты](#инструменты) · [Настройки](#настройки) · [Как устроено](#как-устроено) · [FAQ](#faq) · [Лицензия](#лицензия)
+- [Зачем](#зачем) · [Что умеет](#что-умеет) · [Галерея](#галерея-всё-ниже-сделано-через-этот-мост) · [Быстрый старт](#быстрый-старт) · [Реальные задачи](#реальные-задачи-от-начала-до-конца) · [Примеры](#примеры-использования) · [Инструменты](#инструменты) · [Настройки](#настройки) · [Как устроено](#как-устроено) · [FAQ](#faq) · [Конфиденциальность](#конфиденциальность) · [Лицензия](#лицензия)
 
 ## Зачем
 
@@ -105,11 +105,19 @@ git clone https://github.com/x0doit/claude-codex-mcp.git
 <details open>
 <summary><b>Claude Desktop — установка в один клик</b></summary>
 
-Скачайте **[claude-codex-mcp-1.2.2.mcpb](https://github.com/x0doit/claude-codex-mcp/releases/latest/download/claude-codex-mcp-1.2.2.mcpb)** и откройте файл двойным щелчком — Claude Desktop установит расширение сам (Settings → Extensions).
+Скачайте **[claude-codex-mcp-1.3.0.mcpb](https://github.com/x0doit/claude-codex-mcp/releases/latest/download/claude-codex-mcp-1.3.0.mcpb)** и откройте файл двойным щелчком — Claude Desktop установит расширение сам (Settings → Extensions).
 </details>
 
 <details>
 <summary><b>Claude Code</b></summary>
+
+Как плагин (Claude Code 2.1.275+), одной строкой в чате Claude Code:
+
+```
+/plugin install codex-bridge --marketplace x0doit/claude-codex-mcp
+```
+
+Или как обычный MCP-сервер:
 
 ```powershell
 claude mcp add claude-codex --scope user -- node C:\path\to\claude-codex-mcp\src\server.js
@@ -309,6 +317,14 @@ Codex работает в песочнице: по умолчанию пишет
 <details><summary><b>На каком языке писать?</b></summary>
 На любом. Описание картинки лучше на английском, сообщения Codex — на вашем языке.
 </details>
+
+## Конфиденциальность
+
+Мост работает только на вашем компьютере. Телеметрии нет, собственных сетевых соединений тоже: запросы уходят в уже установленные у вас приложение или CLI Codex, а Codex отправляет их в OpenAI от имени вашего аккаунта. Локально остаются чаты в хранилище Codex, файлы, которые вы попросили сделать, и небольшой `bridge.log` (названия инструментов, время, ошибки, начало аргументов каждого вызова). Полный текст (на английском): [PRIVACY.md](PRIVACY.md).
+
+## Поддержка
+
+Ошибки и вопросы: [GitHub issues](https://github.com/x0doit/claude-codex-mcp/issues). Автор и сопровождающий: [Daniel Chepela (x0doit)](https://github.com/x0doit), https://x0do.it.
 
 ## Участие
 

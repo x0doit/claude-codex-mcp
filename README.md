@@ -31,7 +31,7 @@ raster images, transparent stickers, GIF/APNG animations, second opinions and de
 
 ## Contents
 
-- [Why](#why) · [What it does](#what-it-does) · [Gallery](#gallery-everything-below-was-made-through-this-bridge) · [Quick start](#quick-start) · [Real jobs](#real-jobs-start-to-finish) · [Examples](#usage-examples) · [Tools](#tools) · [Configuration](#configuration) · [How it works](#how-it-works) · [FAQ](#faq) · [License](#license)
+- [Why](#why) · [What it does](#what-it-does) · [Gallery](#gallery-everything-below-was-made-through-this-bridge) · [Quick start](#quick-start) · [Real jobs](#real-jobs-start-to-finish) · [Examples](#usage-examples) · [Tools](#tools) · [Configuration](#configuration) · [How it works](#how-it-works) · [FAQ](#faq) · [Privacy](#privacy) · [License](#license)
 
 ## Why
 
@@ -105,11 +105,19 @@ git clone https://github.com/x0doit/claude-codex-mcp.git
 <details open>
 <summary><b>Claude Desktop — one-click install</b></summary>
 
-Download **[claude-codex-mcp-1.2.2.mcpb](https://github.com/x0doit/claude-codex-mcp/releases/latest/download/claude-codex-mcp-1.2.2.mcpb)** and double-click it — Claude Desktop installs the extension for you (Settings → Extensions).
+Download **[claude-codex-mcp-1.3.0.mcpb](https://github.com/x0doit/claude-codex-mcp/releases/latest/download/claude-codex-mcp-1.3.0.mcpb)** and double-click it — Claude Desktop installs the extension for you (Settings → Extensions).
 </details>
 
 <details>
 <summary><b>Claude Code</b></summary>
+
+As a plugin (Claude Code 2.1.275+), one line in a Claude Code chat:
+
+```
+/plugin install codex-bridge --marketplace x0doit/claude-codex-mcp
+```
+
+Or as a plain MCP server:
 
 ```powershell
 claude mcp add claude-codex --scope user -- node C:\path\to\claude-codex-mcp\src\server.js
@@ -309,6 +317,14 @@ You'd need a separate API key and billing, and you'd lose Codex's agent loop: ch
 <details><summary><b>Which language should prompts be in?</b></summary>
 Any. Image specs work best in English; messages to Codex can be in your language.
 </details>
+
+## Privacy
+
+The bridge runs only on your computer. It has no telemetry and makes no network connections of its own: your requests go to the Codex app or CLI you already have, and Codex sends them to OpenAI under your own account. Locally it keeps the chats in Codex's store, the files you ask for, and a small `bridge.log` (tool names, timings, errors, the start of each call's arguments). Full text: [PRIVACY.md](PRIVACY.md).
+
+## Support
+
+Bugs and questions: [GitHub issues](https://github.com/x0doit/claude-codex-mcp/issues). Maintainer: [Daniel Chepela (x0doit)](https://github.com/x0doit), https://x0do.it.
 
 ## Contributing
 

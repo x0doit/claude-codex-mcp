@@ -2,6 +2,12 @@
 
 All notable changes to **claude-codex-mcp** by [Daniel Chepela (x0doit)](https://github.com/x0doit).
 
+## 1.3.0 — 2026-12-21
+
+- **Claude Code plugin.** The repository is now also a plugin marketplace: `/plugin install codex-bridge --marketplace x0doit/claude-codex-mcp`. Same server, same tools.
+- [Privacy policy](PRIVACY.md): what the bridge sends to Codex, what it keeps on your computer, no telemetry. Linked from the README, the .mcpb manifest (`privacy_policies`) and the plugin manifest.
+- README: Privacy and Support sections.
+
 ## 1.2.2 — 2026-12-20
 
 - All 7 tools declare MCP annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).

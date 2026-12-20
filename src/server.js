@@ -244,7 +244,7 @@ async function handle(msg) {
           result: {
             protocolVersion: (params && typeof params.protocolVersion === 'string') ? params.protocolVersion : '2025-06-18',
             capabilities: { tools: {} },
-            serverInfo: { name: 'claude-codex', title: 'Claude ↔ Codex bridge (by x0doit)', version: '1.2.2' },
+            serverInfo: { name: 'claude-codex', title: 'Claude ↔ Codex bridge (by x0doit)', version: '1.3.0' },
             instructions: INSTRUCTIONS,
           },
         });
