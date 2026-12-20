@@ -105,7 +105,7 @@ git clone https://github.com/x0doit/claude-codex-mcp.git
 <details open>
 <summary><b>Claude Desktop — установка в один клик</b></summary>
 
-Скачайте **[claude-codex-mcp-1.3.0.mcpb](https://github.com/x0doit/claude-codex-mcp/releases/latest/download/claude-codex-mcp-1.3.0.mcpb)** и откройте файл двойным щелчком — Claude Desktop установит расширение сам (Settings → Extensions).
+Скачайте **[claude-codex-mcp-1.3.1.mcpb](https://github.com/x0doit/claude-codex-mcp/releases/latest/download/claude-codex-mcp-1.3.1.mcpb)** и откройте файл двойным щелчком — Claude Desktop установит расширение сам (Settings → Extensions).
 </details>
 
 <details>

@@ -1,6 +1,6 @@
 {
   "name": "codex-bridge",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Bridge to the OpenAI Codex desktop app or CLI on your computer: generate and edit raster images, make GIF/APNG animations, get second opinions and delegate tasks, through your own ChatGPT account. By Daniel Chepela (x0doit).",
   "author": {
     "name": "Daniel Chepela (x0doit)",

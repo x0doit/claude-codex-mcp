@@ -2,6 +2,10 @@
 
 All notable changes to **claude-codex-mcp** by [Daniel Chepela (x0doit)](https://github.com/x0doit).
 
+## 1.3.1 — 2026-12-21
+
+- Plugin: removed the root `.mcp.json`. Claude Code loads it automatically, so installing the plugin started a second copy of the server through `npx`.
+
 ## 1.3.0 — 2026-12-21
 
 - **Claude Code plugin.** The repository is now also a plugin marketplace: `/plugin install codex-bridge --marketplace x0doit/claude-codex-mcp`. Same server, same tools.

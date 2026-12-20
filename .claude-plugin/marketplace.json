@@ -12,7 +12,7 @@
       "name": "codex-bridge",
       "source": "./",
       "description": "Bridge to the OpenAI Codex desktop app or CLI: images, animations, second opinions, delegated tasks. By Daniel Chepela (x0doit).",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "author": { "name": "Daniel Chepela (x0doit)", "url": "https://x0do.it" },
       "homepage": "https://github.com/x0doit/claude-codex-mcp",
       "license": "Apache-2.0",
