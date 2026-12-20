@@ -453,7 +453,7 @@ class CodexBridge {
     if (opts.threadId) {
       st = this._thread(String(opts.threadId));
       if (st.turn && st.turn.running) {
-        throw new Error('Codex is still working on the previous message in this chat. Call codex_wait for the answer, or codex_stop to interrupt it.');
+        throw new Error('Codex is still working on the previous message in this chat. Call `wait` for the answer, or `stop` to interrupt it.');
       }
     }
 
@@ -636,7 +636,7 @@ class CodexBridge {
   async wait(opts) {
     const st = this.threads.get(String(opts.threadId || ''));
     if (!st || !st.turn) {
-      throw new Error('This bridge session has not sent anything into that chat. Use codex_read to look at its history.');
+      throw new Error('This bridge session has not sent anything into that chat. Use `read` to look at its history.');
     }
     await st.turn.wait(clampWait(opts.waitSeconds, 300));
     return this._report(st, st.turn, {});
@@ -945,7 +945,7 @@ class CodexBridge {
     const out = [`Codex chat «${st.title || '(untitled)'}»  thread_id=${st.id}${extra.created ? '  (new chat)' : ''}`];
     const where = turn.viaApp ? ', sent through the Codex app where the chat is open' : '';
     if (turn.running) {
-      out.push(`status: STILL RUNNING after ${seconds} s${where} — call codex_wait with this thread_id to get the answer`);
+      out.push(`status: STILL RUNNING after ${seconds} s${where} — call \`wait\` with this thread_id to get the answer`);
     } else {
       out.push(`status: ${turn.status} in ${seconds} s${where}${turn.error ? ' — ' + turn.error : ''}`);
     }

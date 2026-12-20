@@ -2,6 +2,12 @@
 
 All notable changes to **claude-codex-mcp** by [Daniel Chepela (x0doit)](https://github.com/x0doit).
 
+## 1.2.2 — 2026-12-20
+
+- All 7 tools declare MCP annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
+- Clearer tool descriptions: what each tool returns, when to use another one, what happens when nothing is running, and that `save_to` overwrites an existing file.
+- Fixed hints in results that called the tools `codex_wait`, `codex_read` and `codex_stop` instead of `wait`, `read` and `stop`.
+
 ## 1.2.1 — 2026-12-20
 
 - Server instructions now describe the tools neutrally: they no longer tell the client to call the server without being asked.

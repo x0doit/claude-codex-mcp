@@ -55,13 +55,16 @@ const WAIT = {
   description: 'How long to wait for the answer, in seconds (5–3000). If Codex is not done by then the call returns with status STILL RUNNING and `wait` picks it up.',
 };
 
+// Hints follow the worst case: `send` can run commands and change files, `image` and `wait` overwrite save_to.
 const TOOLS = [
   {
     name: 'send',
+    annotations: { title: 'Send a message to Codex', readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
     description:
       'Send a message to Codex and return its answer. Without thread_id a new chat is created in the bridge\'s Codex project folder; ' +
       'with thread_id the message continues that chat (if the user has the chat open in the Codex app, the message is sent through the app and appears there live). ' +
-      'Codex works in a sandbox: it reads anything, writes only inside the project folder and the writable_dirs you pass, and has no network for shell commands.',
+      'Codex works in a sandbox: it reads anything, writes only inside the project folder and the writable_dirs you pass, and has no network for shell commands unless you set network. ' +
+      'If the answer takes longer than wait_seconds, the result says STILL RUNNING: call `wait` to get the rest, or `stop` to interrupt. For a single picture use `image`; to look at a chat without writing into it use `read`.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -87,12 +90,14 @@ const TOOLS = [
   },
   {
     name: 'image',
+    annotations: { title: 'Generate or edit an image', readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
     description:
       'Have Codex generate or edit a raster image with its built-in image generation, and copy the result to save_to. ' +
       'The picture is drawn by a separate image model; Codex hands it your prompt word for word, so quality comes from how the prompt is written and from you looking at the result (a preview with transparency shown as a checkerboard comes back, plus the real size). ' +
       'Takes about 30 s, or about 40 s with a transparent background (ask for transparency only when it is needed). Several pictures: call `image` for each in parallel — they finish in about the time of one. ' +
       'Output is PNG of about 1.5 megapixels: 1254×1254 square, 941×1672 for 9:16, 1672×941 for 16:9; resize or crop it yourself for exact sizes. ' +
-      'To refine a result, call again with the returned thread_id and name the one thing to change, repeating what must stay the same.',
+      'To refine a result, call again with the returned thread_id and name the one thing to change, repeating what must stay the same. ' +
+      'An existing file at save_to is overwritten.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -125,7 +130,11 @@ const TOOLS = [
   },
   {
     name: 'wait',
-    description: 'Keep waiting for an answer that was still running when `send` or `image` returned. Returns the same kind of result (and saves the image if save_to was given).',
+    annotations: { title: 'Wait for a running answer', readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: true },
+    description: 
+      'Wait for an answer that was STILL RUNNING when `send` or `image` returned. Blocks until Codex finishes or wait_seconds runs out; it sends nothing to Codex and can be called again. ' +
+      'Returns the status, the answer text, image paths, changed files and plan usage, and saves the image if `image` was given save_to. If Codex is still working, it returns STILL RUNNING with the latest note. ' +
+      'Works only for chats this session sent a message to; for any other chat use `read`.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -137,11 +146,14 @@ const TOOLS = [
   },
   {
     name: 'read',
-    description: 'Read the last turns of a Codex chat: what was asked, what Codex answered, paths of generated images. Works for any chat, including ones the user had with Codex themself.',
+    annotations: { title: 'Read a Codex chat', readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    description: 
+      'Read the last turns of a Codex chat, oldest first: what was asked, what Codex answered, paths of generated images, the status of each turn. Works for any chat, including ones the user had with Codex themself. ' +
+      'Changes nothing and sends nothing to Codex; long messages are cut. Get the thread_id from `chats`; to continue the conversation use `send`, to wait for an answer this session asked for use `wait`.',
     inputSchema: {
       type: 'object',
       properties: {
-        thread_id: { type: 'string', description: 'The chat to read.' },
+        thread_id: { type: 'string', description: 'The chat to read: an id from `chats` or from an earlier result.' },
         turns: { type: 'number', description: 'How many of the latest turns to show (1–30). Default 3.' },
       },
       required: ['thread_id'],
@@ -149,7 +161,10 @@ const TOOLS = [
   },
   {
     name: 'chats',
-    description: 'List recent Codex chats, newest first, with their thread ids. By default only chats made through this bridge; all=true lists every interactive chat in the user\'s Codex.',
+    annotations: { title: 'List Codex chats', readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    description: 
+      'List recent Codex chats, most recently updated first. Each entry has the thread id, time of the last update, title, working folder and a mark when Codex is answering there for this session. ' +
+      'By default only chats made through this bridge; all=true lists every interactive chat in the user\'s Codex. Read-only. Use it to find a thread_id for `read`, `send` or `archive`; it does not show the messages.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -160,7 +175,9 @@ const TOOLS = [
   },
   {
     name: 'archive',
-    description: 'Move Codex chats to its archive: they leave the sidebar and the project and can be restored in Codex. Nothing is deleted. Use it to clear out test and throwaway chats when the user asks to tidy up; do not archive chats the user started themself unless they name them.',
+    annotations: { title: 'Archive Codex chats', readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+    description: 'Move Codex chats to its archive: they leave the sidebar and the project and can be restored in Codex. Nothing is deleted. Use it to clear out test and throwaway chats when the user asks to tidy up; do not archive chats the user started themself unless they name them. ' +
+      'Returns one line per chat: archived, or not archived with the reason. A chat where this session\'s answer is still running is skipped: `stop` it or `wait` first.',
     inputSchema: {
       type: 'object',
       properties: { thread_ids: { type: 'array', items: { type: 'string' }, description: 'The chats to archive (ids from `chats` or from earlier results).' } },
@@ -169,10 +186,13 @@ const TOOLS = [
   },
   {
     name: 'stop',
-    description: 'Interrupt the answer Codex is working on in a chat this session sent a message to.',
+    annotations: { title: 'Interrupt a running answer', readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    description: 
+      'Interrupt the answer Codex is working on, when it is no longer needed or went the wrong way. Returns the status and the text Codex had written so far; files it has already changed stay changed, and the chat can be continued with `send`. ' +
+      'If nothing is running, it says so and does nothing. Works only for chats this session sent a message to. To let Codex finish, use `wait` instead.',
     inputSchema: {
       type: 'object',
-      properties: { thread_id: { type: 'string', description: 'The chat to interrupt.' } },
+      properties: { thread_id: { type: 'string', description: 'The chat to interrupt: the thread_id returned by `send` or `image`.' } },
       required: ['thread_id'],
     },
   },
@@ -224,7 +244,7 @@ async function handle(msg) {
           result: {
             protocolVersion: (params && typeof params.protocolVersion === 'string') ? params.protocolVersion : '2025-06-18',
             capabilities: { tools: {} },
-            serverInfo: { name: 'claude-codex', title: 'Claude ↔ Codex bridge (by x0doit)', version: '1.2.1' },
+            serverInfo: { name: 'claude-codex', title: 'Claude ↔ Codex bridge (by x0doit)', version: '1.2.2' },
             instructions: INSTRUCTIONS,
           },
         });

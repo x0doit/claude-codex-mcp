@@ -3,14 +3,14 @@
   "name": "io.github.x0doit/claude-codex-mcp",
   "title": "Claude × Codex",
   "description": "Claude ↔ OpenAI Codex app bridge: image generation/edits, GIF animations, second opinions.",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "websiteUrl": "https://github.com/x0doit/claude-codex-mcp",
   "repository": { "url": "https://github.com/x0doit/claude-codex-mcp", "source": "github" },
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/x0doit/claude-codex-mcp/releases/download/v1.2.1/claude-codex-mcp-1.2.1.mcpb",
-      "fileSha256": "283add5e7ce87691c1ce01a2054bd00f27cadd14af40a9a9ffd78d6a800b6141",
+      "identifier": "https://github.com/x0doit/claude-codex-mcp/releases/download/v1.2.2/claude-codex-mcp-1.2.2.mcpb",
+      "fileSha256": "9ea649af7bdb4744958010287415207b64eafcb19aa5192bd0d057ac183f062b",
       "transport": { "type": "stdio" }
     }
   ]

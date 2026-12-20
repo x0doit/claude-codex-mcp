@@ -45,6 +45,16 @@ setTimeout(() => fail('timeout'), 150000).unref();
   const names = (list.result.tools || []).map(t => t.name).sort().join(',');
   console.log('tools:', names);
   if (names !== 'archive,chats,image,read,send,stop,wait') fail('unexpected tools ' + names);
+  for (const t of list.result.tools) {
+    const a = t.annotations || {};
+    for (const k of ['readOnlyHint', 'destructiveHint', 'idempotentHint', 'openWorldHint']) if (typeof a[k] !== 'boolean') fail(t.name + ' has no ' + k);
+  }
+  const readOnly = list.result.tools.filter(t => t.annotations.readOnlyHint).map(t => t.name).sort().join(',');
+  if (readOnly !== 'chats,read') fail('unexpected read-only tools ' + readOnly);
+  const idle = await call('tools/call', { name: 'stop', arguments: { thread_id: 'none' } });
+  if (idle.result.isError || !/Nothing is running/.test(idle.result.content[0].text)) fail('stop on an idle chat: ' + JSON.stringify(idle.result));
+  const stray = await call('tools/call', { name: 'wait', arguments: { thread_id: 'none' } });
+  if (!stray.result.isError || !/`read`/.test(stray.result.content[0].text)) fail('wait on a foreign chat: ' + JSON.stringify(stray.result));
   const chats = await call('tools/call', { name: 'chats', arguments: { limit: 3 } });
   const text = (chats.result.content || []).map(c => c.text).join('\n');
   console.log('chats ->', chats.result.isError ? 'ERROR' : 'ok', '|', text.slice(0, 300));
