@@ -13,7 +13,7 @@ const path = require('node:path');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ccm-smoke-'));
 const logFile = path.join(dir, 'bridge.log');
 const child = spawn(process.execPath, [path.join(__dirname, '..', 'src', 'server.js')], {
-  env: { ...process.env, CODEX_BRIDGE_CWD: path.join(dir, 'project'), CODEX_BRIDGE_LOG: logFile, CODEX_BRIDGE_NO_STAR_TIP: '1' },
+  env: { ...process.env, CODEX_BRIDGE_CWD: path.join(dir, 'project'), CODEX_BRIDGE_LOG: logFile },
   stdio: ['pipe', 'pipe', 'inherit'],
 });
 const waiting = new Map();

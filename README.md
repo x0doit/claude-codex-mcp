@@ -105,7 +105,7 @@ git clone https://github.com/x0doit/claude-codex-mcp.git
 <details open>
 <summary><b>Claude Desktop — one-click install</b></summary>
 
-Download **[claude-codex-mcp-1.2.0.mcpb](https://github.com/x0doit/claude-codex-mcp/releases/latest/download/claude-codex-mcp-1.2.0.mcpb)** and double-click it — Claude Desktop installs the extension for you (Settings → Extensions).
+Download **[claude-codex-mcp-1.2.1.mcpb](https://github.com/x0doit/claude-codex-mcp/releases/latest/download/claude-codex-mcp-1.2.1.mcpb)** and double-click it — Claude Desktop installs the extension for you (Settings → Extensions).
 </details>
 
 <details>
@@ -229,7 +229,6 @@ All optional, via environment variables:
 | `CODEX_BRIDGE_KEEP_MCP` | *(none)* | Comma-separated Codex MCP servers to keep enabled in bridge chats. |
 | `CODEX_BRIDGE_BIN` | auto | Full path to the `codex` binary (`codex.exe` on Windows) if auto-detection fails. |
 | `CODEX_BRIDGE_LOG` | `./bridge.log` | Log file. |
-| `CODEX_BRIDGE_NO_STAR_TIP` | *(off)* | Set to `1` to hide the one-time "star the repo" note shown after the first picture or task. |
 
 ## How it works
 

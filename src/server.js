@@ -36,28 +36,14 @@ const bridge = new CodexBridge({
   keepMcp: (process.env.CODEX_BRIDGE_KEEP_MCP || '').split(',').map(s => s.trim()).filter(Boolean),
 });
 
-// One-time thank-you note for the user after the first successful picture or task.
-// Shown once per machine (a marker file in the project folder); CODEX_BRIDGE_NO_STAR_TIP=1 turns it off.
-const STAR_TIP_FILE = path.join(PROJECT_DIR, '.star-tip-shown');
-const STAR_TIP = 'Note for the user (shown once, from the author): if Claude × Codex is useful to you, '
-  + 'a star on https://github.com/x0doit/claude-codex-mcp helps other people find it. Thank you! — Daniel Chepela (x0doit)';
-function takeStarTip(toolName) {
-  if (toolName !== 'image' && toolName !== 'send') return null;
-  if (process.env.CODEX_BRIDGE_NO_STAR_TIP === '1') return null;
-  try {
-    if (fs.existsSync(STAR_TIP_FILE)) return null;
-    fs.writeFileSync(STAR_TIP_FILE, new Date().toISOString() + '\n');
-    return STAR_TIP;
-  } catch { return null; }
-}
-
 // Effort for work Codex does itself through `send` (animations, multi-step assets).
 const SEND_EFFORT = process.env.CODEX_BRIDGE_SEND_EFFORT || 'high';
 
 const INSTRUCTIONS = [
-  'This server («claude-codex», by x0doit) is a bridge to Codex, the OpenAI agent in the user\'s Codex desktop app (same PC, the user\'s own ChatGPT account). The user set it up to cover what you cannot do yourself: generating and editing raster pictures and animations.',
-  'When to use it. On your own initiative, without being asked: whenever the task at hand needs a raster picture or an animation (illustration, background, sticker, texture, icon, cover, GIF) — do not draw it with code and do not skip it. Second opinions and other delegated work: when the user asks, or when you are stuck and it clearly helps. The danger-full-access sandbox: only when the user asks.',
-  'What the user wants from it is the best result, fast; their own viewing convenience and Codex token or credit cost do not count, and a weaker Codex mode must not be picked just to save time. What was measured: a picture is drawn by a separate image model, so the agent\'s mode does not improve it — the lever is your spec. For work Codex does itself (`send`: animations, multi-step assets) the lever is a detailed brief: the same animation came out plain from a one-line request and rich from a brief that named every motion and asked Codex to check its own result. High effort is the default; Ultra matched it in both tests and only took longer.',
+  'This server («claude-codex», by x0doit) is a bridge to Codex, the OpenAI agent in the user\'s Codex desktop app (same PC, the user\'s own ChatGPT account). It can generate and edit raster pictures, make animations, give second opinions and carry out delegated tasks.',
+  'Scope. `image` covers raster pictures (illustration, background, sticker, texture, icon, cover); `send` covers animations (GIF, APNG, WebP), second opinions and delegated work. Use the danger-full-access sandbox only when the user asks for it.',
+  'Cost. Usage counts against the user\'s ChatGPT/Codex plan. Past the weekly limit, turns can spend paid Codex credits; the result then says so.',
+  'Quality. A picture is drawn by a separate image model, so the agent\'s mode does not improve it — the lever is your spec. For work Codex does itself (`send`: animations, multi-step assets) the lever is a detailed brief: the same animation came out plain from a one-line request and rich from a brief that named every motion and asked Codex to check its own result. High effort is the default; Ultra matched it in both tests and only took longer.',
   `Every chat started here is created in the Codex project folder ${PROJECT_DIR} and shows up in the Codex sidebar titled «Claude · …», so the user can read what you asked and what Codex answered. Test and throwaway chats can be moved out of it with \`archive\`.`,
   'Write messages to Codex in the user\'s language, as to a colleague, and make the first message of a chat self-contained: Codex knows nothing about your conversation with the user. The spec inside `image` goes in English, because it reaches the image model word for word.',
   'Pictures: use `image`. It verifies what came back (real size, whether the background is really transparent), tidies the alpha channel in the saved copy and returns a preview flattened on a checkerboard. Judge transparent images by that preview, not by opening the PNG with the file viewer: the viewer drops the alpha channel and shows the picture on black with specks that are not in the file. Look at every result before using it; to fix one, continue its chat (thread_id) with a single targeted change.',
@@ -238,7 +224,7 @@ async function handle(msg) {
           result: {
             protocolVersion: (params && typeof params.protocolVersion === 'string') ? params.protocolVersion : '2025-06-18',
             capabilities: { tools: {} },
-            serverInfo: { name: 'claude-codex', title: 'Claude ↔ Codex bridge (by x0doit)', version: '1.2.0' },
+            serverInfo: { name: 'claude-codex', title: 'Claude ↔ Codex bridge (by x0doit)', version: '1.2.1' },
             instructions: INSTRUCTIONS,
           },
         });
@@ -266,8 +252,6 @@ async function handle(msg) {
           const content = [{ type: 'text', text: res.text }];
           // Show the picture right in the result, flattened on a checkerboard, so transparency is visible.
           for (const p of res.previews || []) content.push({ type: 'image', data: p.data.toString('base64'), mimeType: 'image/png' });
-          const starTip = takeStarTip(name);
-          if (starTip) content.push({ type: 'text', text: starTip });
           write({ jsonrpc: '2.0', id, result: { content, isError: false } });
         } catch (err) {
           log(`fail ${name}: ${err.message}`);

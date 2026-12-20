@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "claude-codex-mcp",
   "display_name": "Claude × Codex",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Bridge from Claude to the OpenAI Codex desktop app: image generation and edits, GIF animations, second opinions — through your ChatGPT account.",
   "long_description": "claude-codex-mcp connects Claude (Claude Desktop, Claude Code, any MCP client) to the OpenAI Codex desktop app on Windows, macOS and Linux. Claude can ask Codex to generate or edit raster images (with verified transparency, alpha clean-up, trimming and a checkerboard preview), make GIF/APNG animations, review code or plans as a second opinion, or do delegated tasks in its sandbox. Every chat is visible in the Codex app. No OpenAI API key needed. Author: Daniel Chepela (x0doit). Original repository: https://github.com/x0doit/claude-codex-mcp",
   "author": {

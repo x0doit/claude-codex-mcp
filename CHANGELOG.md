@@ -2,6 +2,12 @@
 
 All notable changes to **claude-codex-mcp** by [Daniel Chepela (x0doit)](https://github.com/x0doit).
 
+## 1.2.1 — 2026-12-20
+
+- Server instructions now describe the tools neutrally: they no longer tell the client to call the server without being asked.
+- Server instructions now say that turns past the weekly plan limit can spend paid Codex credits, instead of saying that cost does not count.
+- Removed the "star the repo" note from tool results, together with `CODEX_BRIDGE_NO_STAR_TIP` and the `.star-tip-shown` marker file.
+
 ## 1.2.0 — 2026-12-18
 
 - **macOS and Linux support.** The bridge finds the Codex binary inside `Codex.app` on macOS and the desktop app's binary on Linux, talks to the app over its Unix socket, and falls back to the Codex CLI on `PATH` when there is no desktop app.

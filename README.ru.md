@@ -105,7 +105,7 @@ git clone https://github.com/x0doit/claude-codex-mcp.git
 <details open>
 <summary><b>Claude Desktop — установка в один клик</b></summary>
 
-Скачайте **[claude-codex-mcp-1.2.0.mcpb](https://github.com/x0doit/claude-codex-mcp/releases/latest/download/claude-codex-mcp-1.2.0.mcpb)** и откройте файл двойным щелчком — Claude Desktop установит расширение сам (Settings → Extensions).
+Скачайте **[claude-codex-mcp-1.2.1.mcpb](https://github.com/x0doit/claude-codex-mcp/releases/latest/download/claude-codex-mcp-1.2.1.mcpb)** и откройте файл двойным щелчком — Claude Desktop установит расширение сам (Settings → Extensions).
 </details>
 
 <details>
@@ -229,7 +229,6 @@ node src/cli.js list
 | `CODEX_BRIDGE_KEEP_MCP` | *(нет)* | MCP-серверы Codex через запятую, которые оставить включёнными в мостовых чатах. |
 | `CODEX_BRIDGE_BIN` | авто | Полный путь к бинарнику `codex` (`codex.exe` в Windows), если автопоиск не сработал. |
 | `CODEX_BRIDGE_LOG` | `./bridge.log` | Файл лога. |
-| `CODEX_BRIDGE_NO_STAR_TIP` | *(выкл.)* | `1` — скрыть одноразовую просьбу поставить звезду после первой картинки или задачи. |
 
 ## Как устроено
 
