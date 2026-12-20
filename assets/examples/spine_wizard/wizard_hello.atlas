@@ -1,0 +1,8 @@
+wizard_hello.png
+size:1024,1024
+filter:Linear,Linear
+pma:false
+wizard_hello
+bounds:2,2,640,640
+fx_spark
+bounds:644,2,90,90
