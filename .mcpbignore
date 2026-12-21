@@ -1,6 +1,5 @@
 assets/
 .github/
-README.ru.md
 CHANGELOG.md
 CITATION.cff
 server.json
@@ -9,3 +8,4 @@ bridge.log
 .mcp.json
 test/
 .claude-plugin/
+README.*.md

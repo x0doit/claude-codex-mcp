@@ -17,8 +17,7 @@ raster images, transparent stickers, GIF/APNG animations, second opinions and de
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.x0doit%2Fclaude--codex--mcp-D97757?style=for-the-badge)](https://registry.modelcontextprotocol.io/v0/servers?search=claude-codex-mcp)
 [![Glama](https://img.shields.io/badge/Glama-listed-7C3AED?style=for-the-badge)](https://glama.ai/mcp/servers/x0doit/claude-codex-mcp)
 
-[![English](https://img.shields.io/badge/docs-English-blue)](README.md)
-[![Русский](https://img.shields.io/badge/docs-Русский-darkblue)](README.ru.md)
+🌐 [English](README.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português (BR)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md)
 
 **Author: [Daniel Chepela (x0doit)](https://github.com/x0doit)** · [x0do.it](https://x0do.it)
 
