@@ -329,6 +329,10 @@ Lỗi và câu hỏi: [GitHub issues](https://github.com/x0doit/claude-codex-mcp
 
 Rất hoan nghênh issue và PR — đặc biệt là báo cáo từ macOS và Linux, thêm ví dụ và bản dịch. Nếu bạn làm được thứ gì hay ho với nó, hãy mở issue và khoe nhé!
 
+## 📰 Báo chí viết về dự án
+
+- **[窓の杜 (Forest Watch, Impress)](https://forest.watch.impress.co.jp/docs/digest/2167460.html)**, Nhật Bản, bản tin tổng hợp phần mềm, ngày 23 tháng 12 năm 2026: Máy chủ MCP cho phép từ Claude nhờ Codex tạo ảnh PNG trong suốt và GIF (「Claude」から「Codex」へ透過PNG画像やGIFの作成を依頼できるMCPサーバー).
+
 ## ⭐ Ủng hộ dự án
 
 Nếu `claude-codex-mcp` giúp ích cho bạn, **[hãy tặng nó một star](https://github.com/x0doit/claude-codex-mcp)** — chỉ mất một giây và giúp những người dùng Claude và Codex khác tìm thấy nó. Chia sẻ với bạn bè hoặc trên mạng xã hội cũng giúp rất nhiều.

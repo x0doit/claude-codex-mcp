@@ -329,6 +329,10 @@ Codex はサンドボックス内で動作します。デフォルトでは、�
 
 Issue や PR は大歓迎です。特に macOS と Linux での動作報告、使用例の追加、翻訳をお待ちしています。これを使って何か面白いものを作ったら、ぜひ issue で見せてください！
 
+## 📰 メディア掲載
+
+- **[窓の杜](https://forest.watch.impress.co.jp/docs/digest/2167460.html)**, ダイジェストニュース、2026年12月23日: 「Claude」から「Codex」へ透過PNG画像やGIFの作成を依頼できるMCPサーバー
+
 ## ⭐ プロジェクトを応援する
 
 `claude-codex-mcp` が役に立ったら、**[スターをお願いします](https://github.com/x0doit/claude-codex-mcp)**。1 秒で済みますし、ほかの Claude や Codex のユーザーがこのプロジェクトを見つけやすくなります。友人や SNS でシェアしていただけるのも大きな助けになります。

@@ -329,6 +329,10 @@ Bugs und Fragen: [GitHub issues](https://github.com/x0doit/claude-codex-mcp/issu
 
 Issues und PRs sind willkommen — besonders Berichte von macOS und Linux, weitere Beispiele und Übersetzungen. Wenn du damit etwas Cooles baust, eröffne ein Issue und zeig es her!
 
+## 📰 In der Presse
+
+- **[窓の杜 (Forest Watch, Impress)](https://forest.watch.impress.co.jp/docs/digest/2167460.html)**, Japan, Software-News-Digest, 23. Dezember 2026: Ein MCP-Server, mit dem man aus Claude heraus Codex transparente PNG-Bilder und GIFs erstellen lassen kann (「Claude」から「Codex」へ透過PNG画像やGIFの作成を依頼できるMCPサーバー).
+
 ## ⭐ Unterstütze das Projekt
 
 Wenn dir `claude-codex-mcp` geholfen hat, **[gib ihm einen Stern](https://github.com/x0doit/claude-codex-mcp)** — das dauert eine Sekunde und hilft anderen Claude- und Codex-Nutzern, es zu finden. Es mit Freunden oder in den sozialen Medien zu teilen, hilft ebenfalls.

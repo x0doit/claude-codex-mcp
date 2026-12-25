@@ -329,6 +329,10 @@ Hatalar ve sorular: [GitHub issues](https://github.com/x0doit/claude-codex-mcp/i
 
 Issue'lar ve PR'lar memnuniyetle karşılanır; özellikle macOS ve Linux'tan raporlar, yeni örnekler ve çeviriler. Bununla havalı bir şey yaparsanız bir issue açıp gösterin!
 
+## 📰 Basında
+
+- **[窓の杜 (Forest Watch, Impress)](https://forest.watch.impress.co.jp/docs/digest/2167460.html)**, Japonya, yazılım haberleri özeti, 23 Aralık 2026: Claude üzerinden Codex'e şeffaf PNG görseller ve GIF'ler hazırlatmayı sağlayan bir MCP sunucusu (「Claude」から「Codex」へ透過PNG画像やGIFの作成を依頼できるMCPサーバー).
+
 ## ⭐ Projeyi destekleyin
 
 `claude-codex-mcp` işinize yaradıysa **[ona bir yıldız verin](https://github.com/x0doit/claude-codex-mcp)**: bir saniyenizi alır ve diğer Claude ve Codex kullanıcılarının onu keşfetmesine yardımcı olur. Bir arkadaşınızla ya da sosyal medyada paylaşmak da işe yarar.

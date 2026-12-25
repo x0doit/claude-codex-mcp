@@ -329,6 +329,10 @@ Codex는 샌드박스 안에서 실행됩니다. 기본적으로 프로젝트 �
 
 Issue와 PR은 언제나 환영합니다 — 특히 macOS와 Linux 사용 후기, 더 많은 예시, 번역을 기다립니다. 이걸로 멋진 걸 만들었다면 issue를 열어 자랑해 주세요!
 
+## 📰 언론 보도
+
+- **[窓の杜 (Forest Watch, Impress)](https://forest.watch.impress.co.jp/docs/digest/2167460.html)**, 일본, 소프트웨어 뉴스 다이제스트, 2026년 12월 23일: Claude에서 Codex에 투명 PNG 이미지와 GIF 제작을 맡길 수 있는 MCP 서버 (「Claude」から「Codex」へ透過PNG画像やGIFの作成を依頼できるMCPサーバー).
+
 ## ⭐ 프로젝트 응원하기
 
 `claude-codex-mcp`가 도움이 됐다면 **[스타를 눌러 주세요](https://github.com/x0doit/claude-codex-mcp)** — 1초면 충분하고, 다른 Claude와 Codex 사용자들이 이 프로젝트를 발견하는 데 큰 도움이 됩니다. 친구나 SNS에 공유해 주셔도 큰 힘이 됩니다.

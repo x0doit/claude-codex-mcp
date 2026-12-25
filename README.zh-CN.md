@@ -329,6 +329,10 @@ Bug 和问题：[GitHub issues](https://github.com/x0doit/claude-codex-mcp/issue
 
 欢迎提交 Issue 和 PR——尤其是来自 macOS 和 Linux 的反馈、更多示例和翻译。如果你用它做出了很酷的东西，欢迎开个 issue 来展示一下！
 
+## 📰 媒体报道
+
+- **[窓の杜 (Forest Watch, Impress)](https://forest.watch.impress.co.jp/docs/digest/2167460.html)**, 日本，软件新闻汇总，2026 年 12 月 23 日: 可以从 Claude 委托 Codex 制作透明 PNG 图片和 GIF 的 MCP 服务器 (「Claude」から「Codex」へ透過PNG画像やGIFの作成を依頼できるMCPサーバー).
+
 ## ⭐ 支持本项目
 
 如果 `claude-codex-mcp` 帮到了你，**[请给它点个 Star](https://github.com/x0doit/claude-codex-mcp)**——只需一秒钟，就能帮助其他 Claude 和 Codex 用户发现它。分享给朋友或发到社交媒体也同样很有帮助。
